@@ -1,34 +1,37 @@
 # ቅጥቅጥ (Kitkit)
 
-Practice for the Ethiopian driving licence theory test. No login: progress is
-kept in the visitor's browser.
-
-    copy .env.example .env      (first time only, then fill it in)
-    pip install -r requirements.txt
-    python manage.py runserver
+Practice for the Ethiopian driving licence theory test. A plain website: no
+login, no server code, no database. Progress is kept in the visitor's browser.
 
 | What | Where |
 | --- | --- |
-| Exam length, time and pass mark | `EXAM` in `practice_exam/views.py` |
-| Screens, wording (Amharic and English) | `static/app/app.js` |
-| Look | `static/app/style.css` |
-| Security headers for the web host | `practice_exam/management/commands/export_site.py` |
-| Question cleaning and topics | `practice_exam/bank.py` |
-| Questions left out, and why | `practice_exam/data/withheld.json` |
-| Corrections to answers | `practice_exam/data/overrides.json` |
+| Questions, one per line | `site/app/bank.json` |
+| Road sign pictures | `site/app/signs/` |
+| Exam length, time and pass mark | the `id="exam"` line in `site/index.html` |
+| Screens, wording (Amharic and English) | `site/app/app.js` |
+| Look | `site/app/style.css` |
+| Security headers | `site/_headers` |
+| Questions left out, and why | `left-out-questions.json` |
 
-Secrets are read from `.env` (copy `.env.example`). Keep that file private.
+A question looks like this. `a` is the right option, counted from 0. `t` is the
+topic. Questions with the same `g` never appear in the same quiz.
 
-After changing questions in the database or `overrides.json`, run:
+    {"id":3,"q":"...","o":["...","..."],"a":0,"t":"rules","g":3}
 
-    python manage.py build_bank
+To use a left-out question, correct it, remove `why`, and move its line into
+`bank.json`. If it has several copies, move only one.
 
-To publish, write the whole app as plain files and push it. Cloudflare
-publishes the `site/` folder (see `wrangler.jsonc`), with no Python or database:
+## See it on your computer
 
-    python manage.py export_site
+    python -m http.server 8000 -d site
+
+Then open http://localhost:8000
+
+## Publish a change
+
+    python update.py
     git add -A
-    git commit -m "Update app"
+    git commit -m "Update questions"
     git push
 
-Tests: `python manage.py test`
+Cloudflare publishes the `site/` folder by itself (see `wrangler.jsonc`).
