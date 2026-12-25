@@ -23,9 +23,12 @@ After changing questions in the database or `overrides.json`, run:
 
     python manage.py build_bank
 
-To publish, write the whole app as plain files and upload the `site/` folder to
-any static host (no Python or database needed there):
+To publish, write the whole app as plain files and push it. Cloudflare
+publishes the `site/` folder (see `wrangler.jsonc`), with no Python or database:
 
     python manage.py export_site
+    git add -A
+    git commit -m "Update app"
+    git push
 
 Tests: `python manage.py test`

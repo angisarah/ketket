@@ -1,0 +1,9 @@
+{
+  "_help": "Edit this, then run: python manage.py build_bank. 'answers' sets the right option (1-4) for a question id and settles a contradiction. 'exclude' hides a question, with the reason.",
+  "answers": {},
+  "exclude": {
+    "48": "Same options and answer as the question asking what a good driver does NOT show; the word 'not' looks to be missing",
+    "231": "Same question as 227 and 293, which have different answers",
+    "571": "Asks about a sign but has no picture"
+  }
+}

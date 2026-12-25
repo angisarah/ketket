@@ -1,0 +1,9 @@
+{
+  // Tells Cloudflare to publish only the site/ folder. Nothing else goes online.
+  "name": "ketket",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
