@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="am">
+<html lang="am" translate="no">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Browser translation garbles the questions and answers, so it is off. -->
+<meta name="google" content="notranslate">
 <title>ቅጥቅጥ (Kitkit) · የመንጃ ፈቃድ ፈተና ልምምድ</title>
 <meta name="description" content="Kitkit: free practice for the Ethiopian driving licence theory test, in Amharic.">
 <meta property="og:title" content="ቅጥቅጥ (Kitkit) · የመንጃ ፈቃድ ፈተና ልምምድ">
 <meta property="og:description" content="Kitkit: free practice for the Ethiopian driving licence theory test, in Amharic.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#eef4ef">
-<link rel="icon" href="app/mark.svg?v=d7a3271ad8" type="image/svg+xml">
+<link rel="icon" href="app/mark.svg?v=642eaada0d" type="image/svg+xml">
 <link rel="preload" href="app/fonts/ethiopic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app/style.css?v=d7a3271ad8">
-<link rel="manifest" href="app/manifest.webmanifest?v=d7a3271ad8">
-<link rel="apple-touch-icon" href="app/icon-192.png?v=d7a3271ad8">
-<script src="app/theme.js?v=d7a3271ad8"></script>
+<link rel="preload" href="app/bank.json?v=642eaada0d" as="fetch" crossorigin fetchpriority="low">
+<link rel="stylesheet" href="app/style.css?v=642eaada0d">
+<link rel="manifest" href="app/manifest.webmanifest?v=642eaada0d">
+<link rel="apple-touch-icon" href="app/icon-192.png?v=642eaada0d">
+<noscript><style>.loading{display:none}</style></noscript>
+<script src="app/theme.js?v=642eaada0d"></script>
 </head>
-<body data-base="app/" data-v="d7a3271ad8" data-offline>
-<header id="bar"></header>
-<main id="view" tabindex="-1"></main>
+<body data-base="app/" data-v="642eaada0d" data-offline>
+<header id="bar"><span class="brand"><img class="first" fetchpriority="high" src="app/logo.svg?v=642eaada0d" alt="ቅጥቅጥ (Kitkit)"></span></header>
+<main id="view" tabindex="-1"><div class="loading" role="status"><div class="road" style="--p:0"><div class="car"><img fetchpriority="high" src="app/mark.svg?v=642eaada0d" alt=""></div></div><p id="loading">ጥያቄዎቹ እየተጫኑ ነው… <span lang="en">Loading…</span></p></div></main>
 <div id="live" class="sr" aria-live="polite"></div>
 <dialog id="dialog" aria-labelledby="dlg-title"></dialog>
 <noscript><p style="padding:2rem">ይህ መተግበሪያ JavaScript ይፈልጋል። This app needs JavaScript.</p></noscript>
 <script id="exam" type="application/json">{"questions": 50, "minutes": 60, "passPercent": 74}</script>
-<script src="app/app.js?v=d7a3271ad8" defer></script>
+<script src="app/app.js?v=642eaada0d" defer></script>
 </body>
 </html>

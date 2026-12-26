@@ -20,19 +20,20 @@ const TEXT = {
     topics: 'በርዕስ ይለማመዱ', count: 'የጥያቄ ብዛት', all: 'ሁሉም', known: '{a} ከ {b} በትክክል ተመልሷል',
     signs: 'የመንገድ ምልክቶች', rules: 'የትራፊክ ህግ', driving: 'ጥንቃቄ የተሞላ ማሽከርከር', behaviour: 'የአሽከርካሪ ባህሪ', mechanics: 'የተሽከርካሪ ክፍሎች', fire: 'የእሳት አደጋ',
     yours: 'ደግመው ይስሩ', mistakes: 'የተሳሳትኳቸው', mistakesD: 'በትክክል ሲመልሱ ከዚህ ይወጣሉ', saved: 'ያስቀመጥኳቸው', savedD: 'በኋላ ለማየት ያስቀመጧቸው ጥያቄዎች',
-    resume: 'ያልጨረሱት አለ፦ {w}፣ {a} ከ {b} ተመልሷል', cont: 'ቀጥል', discard: 'ሰርዝ',
+    resume: 'ያልጨረሱት አለ፦ {w}፣ {a} ከ {b} ተመልሷል', cont: 'ቀጥል', discard: 'ሰርዝ', left: 'የቀረው ጊዜ {t}',
     exam: 'የሙከራ ፈተና', mixed: 'ድብልቅ ልምምድ', of: '{a} ከ {b}',
     save: 'ጥያቄውን አስቀምጥ', unsave: 'ከተቀመጡት አስወግድ', flag: 'ለመከለስ ምልክት አድርግ', unflag: 'ምልክቱን አንሳ', prev: 'ተመለስ', next: 'ቀጣይ', finish: 'ጨርስ', map: 'ሁሉም ጥያቄዎች', quit: 'ውጣ',
     right: 'ትክክል!', wrong: 'ስህተት። ትክክለኛው መልስ {n} ነው።',
     keys: 'በቁልፍ ሰሌዳ፦ 1–4 መልስ፣ Enter ቀጣይ',
     submitT: 'ፈተናውን ያስረክቡ?', submitLeft: '{n} ጥያቄ አልተመለሰም። ያልተመለሰ ጥያቄ እንደ ስህተት ይቆጠራል።', submitAll: 'ሁሉንም ጥያቄዎች መልሰዋል።', submit: 'አስረክብ', back: 'ወደ ጥያቄዎች ተመለስ',
+    leaveT: 'ከፈተናው ይውጡ?', leaveP: 'መልሶችዎ ተቀምጠዋል። ሰዓቱ ግን መቁጠሩን ይቀጥላል።', stay: 'ፈተናውን ቀጥል',
     discardT: 'ያልጨረሱትን ይሰርዙ?', discardP: 'አዲስ ሲጀምሩ ያልጨረሱት ይጠፋል።', keep: 'ተው',
     pass: 'አልፈዋል!', fail: 'ገና ይቀራል', done: 'ልምምዱ ተጠናቋል', passNote: 'ለማለፍ {p}% ያስፈልጋል።', took: 'የወሰደው ጊዜ {t}', timeUp: 'ሰዓቱ አልቋል።',
     again: 'እንደገና', redo: 'የተሳሳቱትን ድገም ({n})', home: 'ወደ መጀመሪያ',
     byTopic: 'በርዕስ', review: 'መልሶችን ይከልሱ', onlyWrong: 'የተሳሳቱ', yourA: 'የእርስዎ መልስ', rightA: 'ትክክለኛ መልስ', noA: 'አልተመለሰም', allRight: 'አንድም ስህተት የለም!',
     seen: 'የሰሯቸው ጥያቄዎች', acc: 'ትክክለኛ መልስ', exams: 'ያለፏቸው ፈተናዎች', history: 'ያለፉት ሙከራዎች', noHist: 'እስካሁን ምንም አልሰሩም። በ10 ጥያቄ ይጀምሩ።',
     reset: 'ውጤቴን በሙሉ አጥፋ', resetT: 'ውጤትዎ በሙሉ ይጥፋ?', resetP: 'ታሪክዎ፣ የተሳሳቷቸውና ያስቀመጧቸው ጥያቄዎች ይጠፋሉ። መመለስ አይቻልም።', del: 'አጥፋ',
-    loadErr: 'ጥያቄዎቹን መጫን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።', retry: 'እንደገና ሞክር', signAlt: 'የመንገድ ምልክት',
+    loading: 'ጥያቄዎቹ እየተጫኑ ነው…', loadErr: 'ጥያቄዎቹን መጫን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።', retry: 'እንደገና ሞክር', signAlt: 'የመንገድ ምልክት',
   },
   en: {
     title: 'Kitkit (ቅጥቅጥ) · Ethiopian driving licence practice', brand: 'Kitkit', practice: 'Practice', progress: 'Progress', theme: 'Light / dark', soundOn: 'Mute sounds', soundOff: 'Turn sounds on', langName: 'ወደ አማርኛ ቀይር', langBtn: 'አማ',
@@ -43,19 +44,20 @@ const TEXT = {
     topics: 'Practise by topic', count: 'Questions', all: 'All', known: '{a} of {b} answered right',
     signs: 'Road signs', rules: 'Traffic rules', driving: 'Safe driving', behaviour: 'Driver behaviour', mechanics: 'Vehicle parts', fire: 'Fire safety',
     yours: 'Go over again', mistakes: 'My mistakes', mistakesD: 'Answer one right and it leaves this list', saved: 'Saved', savedD: 'Questions you kept for later',
-    resume: 'Unfinished: {w}, {a} of {b} answered', cont: 'Continue', discard: 'Discard',
+    resume: 'Unfinished: {w}, {a} of {b} answered', cont: 'Continue', discard: 'Discard', left: 'Time left {t}',
     exam: 'Mock exam', mixed: 'Mixed practice', of: '{a} of {b}',
     save: 'Save question', unsave: 'Remove from saved', flag: 'Flag for review', unflag: 'Remove flag', prev: 'Back', next: 'Next', finish: 'Finish', map: 'All questions', quit: 'Leave',
     right: 'Correct!', wrong: 'Not quite. The right answer is {n}.',
     keys: 'Keyboard: 1–4 to answer, Enter for next',
     submitT: 'Hand in your exam?', submitLeft: '{n} not answered. Blank questions count as wrong.', submitAll: 'You answered every question.', submit: 'Hand in', back: 'Back to questions',
+    leaveT: 'Leave the exam?', leaveP: 'Your answers are saved. The clock keeps running.', stay: 'Stay',
     discardT: 'Discard your unfinished quiz?', discardP: 'Starting a new one removes it.', keep: 'Keep it',
     pass: 'You passed!', fail: 'Not there yet', done: 'Practice finished', passNote: 'You need {p}% to pass.', took: 'Time taken {t}', timeUp: 'Time ran out.',
     again: 'Go again', redo: 'Redo mistakes ({n})', home: 'Home',
     byTopic: 'By topic', review: 'Review answers', onlyWrong: 'Wrong', yourA: 'Your answer', rightA: 'Right answer', noA: 'Not answered', allRight: 'No mistakes at all!',
     seen: 'Questions tried', acc: 'Answered right', exams: 'Exams passed', history: 'Past attempts', noHist: 'Nothing here yet. Start with 10 questions.',
     reset: 'Erase all my progress', resetT: 'Erase all your progress?', resetP: 'Your history, mistakes and saved questions will be removed. This cannot be undone.', del: 'Erase',
-    loadErr: 'The questions could not be loaded. Check your connection and try again.', retry: 'Try again', signAlt: 'Road sign',
+    loading: 'Loading the questions…', loadErr: 'The questions could not be loaded. Check your connection and try again.', retry: 'Try again', signAlt: 'Road sign',
   },
 };
 const t = (k, v) => (TEXT[S.prefs.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
@@ -185,7 +187,7 @@ function drawBar() {
   const dark = document.documentElement.dataset.theme === 'dark';
   bar.innerHTML = `<button class="brand" data-act="go" data-to="home" aria-label="${t('brand')}">${['logo.svg', 'mark.svg'].map(f => `<img src="${asset(f)}" alt="" decoding="sync">`).join('')}</button>
     <nav>${tab('home', 'practice')}${tab('progress', 'progress')}</nav>
-    <button class="icon" data-act="lang" aria-label="${t('langName')}" title="${t('langName')}">${t('langBtn')}</button>
+    <button class="icon" lang="${S.prefs.lang === 'am' ? 'en' : 'am'}" data-act="lang" aria-label="${t('langName')}" title="${t('langName')}">${t('langBtn')}</button>
     ${iconBtn('sound', S.prefs.sound ? I.sound : I.mute, t(S.prefs.sound ? 'soundOn' : 'soundOff'))}
     ${iconBtn('theme', dark ? I.sun : I.moon, t('theme'))}`;
 }
@@ -200,14 +202,22 @@ const newTeaser = () => {
   teaser = shuffle(BANK.filter(q => q.img && q !== teaser))[0]; teaserPick = null;
 };
 
+/* The unfinished quiz. An exam also shows its clock, which never stops. */
+const resumeHtml = s => `<div class="resume"><span>${t('resume', { w: titleOf(s), a: s.ans.filter(a => a !== null).length, b: s.ids.length })}
+      ${s.ends ? `<small>${t('left', { t: '<b class="num" data-left></b>' })}</small>` : ''}</span>
+      <span class="row">${btn('discard', t('discard'), 'ghost')}${btn('resume', t('cont'))}</span></div>`;
+
 function home() {
   if (!teaser) newTeaser();
   const s = S.session, m = mistakes().length, sv = saved().length;
   const pick = (act, k, d, n) => `<button class="pick" data-act="start" data-kind="${act}" ${n ? '' : 'disabled'}><span>${t(k)}<small>${t(d)}</small></span><span class="num">${n}</span></button>`;
-  return `${s ? `<div class="resume"><span>${t('resume', { w: titleOf(s), a: s.ans.filter(a => a !== null).length, b: s.ids.length })}</span>
-      <span class="row">${btn('discard', t('discard'), 'ghost')}${btn('resume', t('cont'))}</span></div>` : ''}
+  // Newcomers are led to a short practice; the exam leads once there is a past attempt.
+  const newcomer = !S.tries.length;
+  const quick = btn('start', t('quick'), newcomer ? 'main' : '', 'data-kind="mixed" data-n="10"');
+  const exam = btn('start', t('startExam'), newcomer ? '' : 'main', 'data-kind="exam"');
+  return `${s ? resumeHtml(s) : ''}
     <div class="hero"><div><h1 tabindex="-1">${t('h1')}</h1><p class="lead">${t('lead', { n: BANK.length })}</p>
-      <div class="row">${btn('start', t('startExam'), 'main', 'data-kind="exam"')}${btn('start', t('quick'), '', 'data-kind="mixed" data-n="10"')}</div>
+      <div class="row">${newcomer ? quick + exam : exam + quick}</div>
       <p class="fine">${t('examNote', { q: EXAM.questions, m: EXAM.minutes, p: EXAM.passPercent })}</p></div>${teaserHtml()}</div>
     <section class="sec" style="margin-top:0"><header><h2>${t('topics')}</h2><div class="seg-l"><span>${t('count')}</span><div class="seg">${[10, 20, 0].map(n =>
       `<button data-act="len" data-n="${n}" aria-pressed="${S.prefs.len === n}">${n || t('all')}</button>`).join('')}</div></div></header>
@@ -229,9 +239,9 @@ function quiz() {
       ${iconBtn('go', I.close, t('quit'))}</div>
     <div class="road" style="--p:${p}"><i></i><div class="car"><img src="${asset('mark.svg')}" alt="" decoding="sync"></div></div>
     <div class="qgrid">${signal(reveal ? (a === q.a ? 'go' : 'stop') : 'wait')}
-      <div class="q">${signPic(q)}<h1 tabindex="-1" lang="am">${esc(q.q)}</h1>${options(q, a, reveal, just)}
-      <p class="verdict ${reveal ? (a === q.a ? 'go' : 'stop') : ''}">${reveal ? (a === q.a ? t('right') : t('wrong', { n: q.a + 1 })) : `<span class="keys">${t('keys')}</span>`}</p></div></div>
+      <div class="q ${q.img ? 'pic' : ''}">${signPic(q)}<h1 tabindex="-1" lang="am">${esc(q.q)}</h1>${options(q, a, reveal, just)}</div></div>
     <div class="dock">${btn('prev', I.prev + t('prev'), '', s.i ? '' : 'disabled')}${exam ? btn('map', I.grid, '', `aria-label="${t('map')}" title="${t('map')}"`) : ''}
+      <p class="${reveal ? `verdict ${a === q.a ? 'go' : 'stop'}` : 'keys'}">${reveal ? (a === q.a ? t('right') : t('wrong', { n: q.a + 1 })) : t('keys')}</p>
       ${last ? btn('finish', t('finish'), 'main', !exam && !reveal ? 'disabled' : '') : btn('next', t('next'), 'main', !exam && !reveal ? 'disabled' : '')}</div></div>`;
 }
 
@@ -267,7 +277,7 @@ function progress() {
   const exams = S.tries.filter(x => x.kind === 'exam');
   const when = d => S.prefs.lang === 'am' ? new Date(d).toLocaleDateString('am-ET-u-ca-ethiopic', { day: 'numeric', month: 'long', year: 'numeric' })
     : new Date(d).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
-  return `<h1 class="page" tabindex="-1">${t('progress')}</h1>
+  return `${S.session?.ends ? resumeHtml(S.session) : ''}<h1 class="page" tabindex="-1">${t('progress')}</h1>
     <dl class="facts num"><div><dt>${t('seen')}</dt><dd>${st.length}<small> / ${BANK.length}</small></dd></div>
       <div><dt>${t('acc')}</dt><dd>${n ? Math.round(r / n * 100) + '%' : '–'}</dd></div>
       <div><dt>${t('exams')}</dt><dd>${exams.filter(passed).length}<small> / ${exams.length}</small></dd></div></dl>
@@ -384,15 +394,17 @@ function tick() {
   if (!s?.ends) return;
   const left = Math.max(0, Math.ceil((s.ends - Date.now()) / 1000));
   if (!left) return finish(true);      // also fires when returning after the time ran out
-  const el = $('#timer');
+  const el = $('#timer'), note = $('[data-left]');
   if (el) { el.textContent = clock(left); el.classList.toggle('low', left <= 300); }
+  if (note) note.textContent = clock(left);
 }
 
 /* ---------- dialogs ---------- */
 let onYes = null;
-function ask(title, text, yes, no, then) {
+/* `stay` makes the safe answer the main button. */
+function ask(title, text, yes, no, then, stay) {
   onYes = then;
-  dialog.innerHTML = `<h2 id="dlg-title">${title}</h2><p>${text}</p><div class="row">${btn('close', no)}${btn('yes', yes, 'main')}</div>`;
+  dialog.innerHTML = `<h2 id="dlg-title">${title}</h2><p>${text}</p><div class="row">${btn('close', no, stay ? 'main' : '')}${btn('yes', yes, stay ? '' : 'main')}</div>`;
   if (!dialog.open) dialog.showModal();
 }
 function openMap() {
@@ -407,7 +419,10 @@ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close();
 /* ---------- input ---------- */
 const toggle = (list, x) => { const i = list.indexOf(x); i < 0 ? list.unshift(x) : list.splice(i, 1); };
 const ACTS = {
-  go: d => show(d.to || 'home'),
+  go: d => {
+    const leave = () => show(d.to || 'home');
+    if (route === 'quiz' && S.session?.ends) ask(t('leaveT'), t('leaveP'), t('quit'), t('stay'), leave, true); else leave();
+  },
   lang: () => { S.prefs.lang = S.prefs.lang === 'am' ? 'en' : 'am'; persist(); show(route, { top: false }); },
   sound: () => { S.prefs.sound = !S.prefs.sound; persist(); drawBar(); play('rightanswer'); },
   theme: () => {
@@ -417,7 +432,7 @@ const ACTS = {
   len: d => { S.prefs.len = +d.n; persist(); draw(); },
   start: d => start(d.kind, +d.n),
   resume: () => show('quiz'),
-  discard: () => ask(t('discardT'), '', t('discard'), t('keep'), () => { S.session = null; persist(); show('home'); }),
+  discard: () => ask(t('discardT'), '', t('discard'), t('keep'), () => { S.session = null; persist(); show(route); }),
   sign: () => { newTeaser(); $('#teaser').outerHTML = teaserHtml(); $('#teaser .opt').focus({ preventScroll: true }); },
   answer: d => answer(+d.i),
   prev: () => move(S.session.i - 1),
@@ -464,12 +479,13 @@ const paintChrome = () => { $('meta[name=theme-color]').content = getComputedSty
 async function boot() {
   load();                               // language, for the error message
   paintChrome();
+  document.documentElement.lang = S.prefs.lang;
+  $('#loading').textContent = t('loading');
   try {
     const res = await fetch(asset('bank.json'));
     if (!res.ok) throw new Error(res.status);
     BANK = await res.json();
   } catch {
-    document.documentElement.lang = S.prefs.lang;
     view.innerHTML = `<div class="empty" style="margin-top:24px">${t('loadErr')}<br>${btn('reload', t('retry'), 'main')}</div>`;
     return;
   }

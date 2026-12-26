@@ -7,13 +7,13 @@
   --brand:#2d9346;--lime:#a5d83a;--sign:#ffc21a;
   --go:#08784a;--go-bg:#d9f3e2;--stop:#c3202a;--stop-bg:#fbe3e3;
   --btn:#1f7a3a;--btn-ink:#fff;--road:#24443a;
-  --r:14px;--ease:cubic-bezier(.2,.8,.2,1);
+  --focus:var(--ink);--r:14px;--ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
 }
 [data-theme=dark]{
   --bg:#0d1813;--card:#16251e;--ink:#eef5f0;--soft:#a2b5aa;--line:#2f4439;--sunk:#20332a;
   --brand:#4cb865;--go:#4cd091;--go-bg:#12382a;--stop:#ff8583;--stop-bg:#402024;
-  --btn:#5cc673;--btn-ink:#0b1f14;--road:#2a4a3e;
+  --btn:#5cc673;--btn-ink:#0b1f14;--road:#2a4a3e;--focus:var(--sign);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -23,8 +23,8 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:500 1
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.3;text-wrap:balance}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--sign);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
-main:focus,h1:focus{outline:0;box-shadow:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main:focus,h1:focus{outline:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .num{font-variant-numeric:tabular-nums}
 svg{display:block}
@@ -64,6 +64,8 @@ main{max-width:1120px;margin:auto;padding:12px 20px 64px}
 .resume{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#1b4f3a;color:#fff;border-radius:var(--r);padding:14px 14px 14px 20px;font-weight:700}
 .resume .btn{background:#ffc21a;color:#10231b;box-shadow:none}
 .resume .btn.ghost{background:none;color:#fff}
+.resume :focus-visible{outline-color:#fff}
+.resume small{display:block;font-size:1rem;font-weight:500}.resume small b{font-weight:800}
 
 /* the sign on its post */
 .board{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 1px 0 var(--line)}
@@ -123,7 +125,9 @@ main{max-width:1120px;margin:auto;padding:12px 20px 64px}
 .signal[data-on=wait] .w,.signal[data-on=all] .w{background:#ffc21a;box-shadow:0 0 18px #ffc21a80}
 .signal[data-on=go] .g,.signal[data-on=all] .g{background:#1fd07e;box-shadow:0 0 24px #1fd07eb0}
 .q h1{font-size:clamp(1.25rem,2.8vw,1.6rem);font-weight:700;line-height:1.5;text-wrap:pretty}
-.q .sign{width:min(230px,56vw);aspect-ratio:1;margin:0 0 20px}
+/* beside the answers, so all four fit on a laptop screen */
+@media(min-width:720px){.q.pic{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr;column-gap:26px}.q.pic .sign{grid-row:span 2;align-self:start}.q.pic .opts{align-content:start}}
+.q .sign{width:min(200px,56vw);aspect-ratio:1;margin:0 0 20px}
 .opts{display:grid;gap:10px;margin-top:22px}
 .opt{display:grid;grid-template-columns:34px 1fr 24px;gap:14px;align-items:center;width:100%;min-height:60px;text-align:left;padding:11px 16px 11px 13px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;line-height:1.5;transition:box-shadow .15s,background .2s,transform .15s var(--ease)}
 .board .opt{background:var(--bg);box-shadow:none}
@@ -140,19 +144,28 @@ main{max-width:1120px;margin:auto;padding:12px 20px 64px}
 .opt.wrong .n{background:var(--stop);color:var(--card)}.opt.wrong svg{color:var(--stop)}
 .opt.wrong.now{animation:no .35s}
 @keyframes no{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.verdict{min-height:52px;padding-top:14px;font-weight:800;font-size:1.1rem}
+.verdict{font-weight:800;font-size:1.1rem;line-height:1.4}
 .verdict.go{color:var(--go)}.verdict.stop{color:var(--stop)}
 
-.dock{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#0000,var(--bg) 26%);z-index:2}
+/* holds the verdict too, so it can never be hidden behind the buttons */
+.dock{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;margin-top:24px;padding:10px 0 calc(14px + env(safe-area-inset-bottom));background:var(--bg);z-index:2}
+.dock::before{content:"";position:absolute;inset:auto 0 100%;height:20px;background:linear-gradient(#0000,var(--bg));pointer-events:none}
+.dock p{flex:1;min-width:0;padding:0 8px}
 .dock .main{margin-left:auto;min-width:150px}
 .icon.on svg{fill:var(--sign);stroke:var(--ink)}.icon.on{color:var(--ink)}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:18px 0}
 .map button{height:46px;border-radius:10px;font-weight:700;background:var(--sunk);position:relative}
 .map .done{background:var(--ink);color:var(--card)}
-.map .cur{outline:3px solid var(--sign);outline-offset:1px}
+.map .cur{outline:3px solid var(--sign);outline-offset:1px}.map .cur:focus-visible{outline-color:var(--focus)}
 .map .flag::after{content:"";position:absolute;top:5px;right:5px;width:10px;height:10px;transform:rotate(45deg);background:var(--sign);box-shadow:0 0 0 1.5px #10231b}
 .keys{color:var(--soft);font-size:.88rem}
 @media(hover:none){.keys{display:none}}
+
+/* ---- while the questions load ---- */
+.brand img.first{display:block}
+.loading{max-width:520px;margin:18vh auto 0;font-weight:700;text-align:center}
+.loading .car{animation:drive 2.6s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes drive{from{transform:none}to{transform:translateX(calc(100% - 42px))}}
 
 /* ---- result ---- */
 .res{display:grid;grid-template-columns:64px 1fr;gap:32px;align-items:center;background:var(--card);border-radius:20px;padding:32px;margin-top:12px}
@@ -212,6 +225,7 @@ dialog .row{margin-top:22px;justify-content:flex-end}
   .signal{grid-auto-flow:column;justify-content:center;justify-self:start;border-radius:99px;padding:6px 8px;position:static}
   .signal span{width:22px;height:22px}
   .q .sign{margin-inline:auto;width:168px;margin-bottom:14px}
+  .keys{display:none}.dock{flex-wrap:wrap}.dock .verdict{order:-1;flex:1 0 100%;padding:0 2px}
   .dock .btn{padding-inline:16px}.dock .main{flex:1;min-width:0}
   .res{grid-template-columns:1fr;gap:20px;padding:22px}
   .bars>div{grid-template-columns:1fr auto;gap:6px 12px}.bars .lane{grid-column:1/-1;grid-row:2}
